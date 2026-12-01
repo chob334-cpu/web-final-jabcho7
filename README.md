@@ -1,10 +1,10 @@
 # 사이트 이름
 <!-- TODO README: 맨 위 제목(사이트 이름), 아래 목록과 표를 내 사이트에 맞게 채우기 -->
-- 한 줄 소개 : (무엇을, 누구에게)
-- 만든 사람 : 이름(GitHub 아이디)
-- 사이트 주소 : https://내아이디.github.io/web-final/
-- 저장소 주소 : https://github.com/내아이디/web-final
-- Velog 글 : https://velog.io/@내아이디/...
+- 한 줄 소개 : 영화를 좋아하는 사람들이 최신 트렌드 영화를 한눈에
+- 만든 사람 : 이재석(jabcho7)
+- 사이트 주소 : https://jabcho7.github.io/web-final/
+- 저장소 주소 : https://github.com/jabcho7/web-final
+- Velog 글 : https://velog.io/jabcho7/...
 - 키 관리 : 키는 keys.js에 적어 저장소에 함께 올립니다(공개). 브라우저가 부르는 키는 어떻게 해도 배포 사이트에서 보이므로 무료 교육용 키만 씁니다.
 
 ## 페이지
@@ -13,24 +13,24 @@
 | 보드 | index.html, board.js, board.css | |
 | 박스오피스 | boxoffice.html, boxoffice.js, boxoffice.css | |
 | 상세 | detail.html, detail.js, detail.css | |
-| 플러스원 | pages/내아이디/ | |
+| 플러스원 | pages/jabcho7/ | |
 
 ## 사용 API
 | API | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 쓰는 페이지 |
 |---|---|---|---|---|
 | TMDB | | | TMDB_KEY | 보드, 상세, 박스오피스(포스터) |
 | KOBIS | 영화진흥위원회 | | KOBIS_KEY | 박스오피스 |
-| (플러스원 API) | | | | 플러스원 |
+| Kakao 지도 Web API  | KaKao | | KakaoMap_KEY | 카카오 맵 |
 
 ## 기능 확인표
 | 기능 | 상태(완성, 일부, 없음) | 시연 방법 |
 |---|---|---|
-| 1 TMDB 실시간 목록 | | |
-| 2 요청을 바꾸는 검색 | | |
-| 3 정렬 2가지 | | |
+| 1 TMDB 실시간 목록 | 완성 | API 연동해 불러옴 |
+| 2 요청을 바꾸는 검색 | 완성 | 수업시간 배운 내용 바탕 |
+| 3 정렬 2가지 | 완성 | 수업시간 배운 내용 바탕  |
 | 4 상세 두 번째 호출(목록에 없던 정보 2개) | | |
-| 5 찜과 찜 모두 지우기 | | |
-| 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭 | | |
+| 5 찜과 찜 모두 지우기 | 완성 | 수업 및 실습과제 내용 바탕 |
+| 6 KOBIS 박스오피스 + TMDB 영화 포스터 매칭 | 완성 | 포스터 연동 불러오기 |
 | 플러스원 페이지(키가 필요한 API) | | |
 | 도전 과제(했다면 이름) | | |
 
