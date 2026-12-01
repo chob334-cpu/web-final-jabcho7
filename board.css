@@ -25,7 +25,7 @@
   border-color: var(--accent);
 }
 
-.card h2 {
+.card h3 {
   margin: 8px 10px 2px;
   font-size: 1rem;
   line-height: 1.35;
@@ -49,3 +49,12 @@
   font-size: 0.85rem;
   font-weight: 700;
 }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+.poster { width: 100%; display: block; aspect-ratio: 2 / 3; object-fit: cover; }
+
+.card.hot .badge { background: var(--accent); }
+
+.like { border: none; background: none; font-size: 1.4rem; color: var(--muted); cursor: pointer; margin: 0 10px 10px; }
+.like.liked { color: crimson; }

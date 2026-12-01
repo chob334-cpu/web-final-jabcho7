@@ -2,6 +2,6 @@
 // 따옴표 안에 내 키를 넣습니다. 결제 정보가 연결된 키, 비밀번호, GitHub 토큰은 넣지 않습니다.
 // 플러스원 페이지의 키는 여기가 아니라 pages/내아이디/keys.js에 적습니다.
 const KEYS = {
-  TMDB_KEY: "",
-  KOBIS_KEY: "",
+  TMDB_KEY: "a30f884a482951e73ffe92cbbac4a484",
+  KOBIS_KEY: "82a3350fccdeb6c3032c9488d791081b",
 };

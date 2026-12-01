@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<!--
+  기말 프로젝트 기획서 양식 : web-final/plan/index.html
+  1. 이 파일을 내 web-final 저장소의 plan 폴더 안에 둡니다(주소 https://내아이디.jabcho7.io/web-final/plan/).
+  2. TODO 주석이 붙은 곳마다, 노란 점선 상자(class="todo")를 지우고 내 내용을 씁니다.
+     (VS Code 확장 Todo Tree를 쓰면 TODO 줄이 한 목록으로 모입니다. 없으면 Ctrl+Shift+F로 TODO 검색)
+  3. 끝낸 TODO 주석 줄과 노란 상자는 지웁니다. 노란 상자가 남아 있으면 화면 맨 위에 "남은 TODO" 띠가 보입니다.
+  4. 그림 파일(call.png, sketch-board.jpg, sketch-plusone.jpg)은 이 index.html과 같은 plan 폴더에 넣습니다.
+     파일 이름이 src와 똑같으면 저절로 보입니다(대소문자와 확장자까지 같게).
+  5. 일곱 항목의 번호와 순서는 바꾸지 않습니다. 색과 글꼴 같은 디자인은 바꿔도 됩니다.
+  6. 대표 요청 주소의 키 자리에는 대문자 KEY라고 적습니다. 실제 키는 keys.js 한 곳에만 둡니다.
+  7. 다 쓰면 커밋, 동기화 ⇒ 13주차 수업 시작 전까지 저장소 주소와 기획서 주소를 LMS 과제로 제출합니다.
+-->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>기획서 : 웹 영화관</title>
+  <style>
+    /* 기획서 양식 스타일 : 12주차 4차시 27장 예시와 같은 모양. 바꿔도 됩니다 */
+    :root { --deep: #1f3a68; --line: #d4dbe6; --head: #e8eef7; --bg: #f4f6fa; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 20px 28px 40px; background: var(--bg); color: #222; font-family: "Pretendard", "Noto Sans KR", "Malgun Gothic", sans-serif; font-size: 17px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+    header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; border-bottom: 3px solid var(--deep); padding-bottom: 8px; margin-bottom: 16px; }
+    header h1 { font-size: 28px; margin: 0; color: var(--deep); }
+    header p { margin: 0; color: #555; overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+    section { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px 18px 14px; min-width: 0; }
+    section.wide { grid-column: 1 / -1; }
+    h2 { font-size: 20px; margin: 0 0 8px; color: var(--deep); }
+    ul { margin: 0; padding-left: 22px; }
+    p { margin: 4px 0; }
+    .tbl { overflow-x: auto; }
+    table { border-collapse: collapse; width: 100%; min-width: 640px; font-size: 16px; }
+    th, td { border: 1px solid #c9d2e0; padding: 6px 8px; text-align: left; vertical-align: top; }
+    th { background: var(--head); white-space: nowrap; }
+    code { font-family: Consolas, "D2Coding", monospace; font-size: 15px; overflow-wrap: anywhere; }
+    figure { margin: 0; }
+    figure + figure { margin-top: 12px; }
+    figcaption { font-size: 15px; color: #555; margin-top: 4px; }
+    /* 주소창 모양 틀 : 주소 줄 + 캡처 그림 */
+    .shot { border: 1px solid #b8c2d2; border-radius: 6px; overflow: hidden; background: #fff; }
+    .shot .bar { background: #e9ecf1; padding: 4px 10px; font-family: Consolas, monospace; font-size: 14px; color: #333; overflow-wrap: anywhere; }
+    /* 그림 : 파일이 아직 없으면 빗금 상자로 보임 */
+    figure img { display: block; width: 100%; height: auto; min-height: 140px; max-height: 520px; object-fit: contain; background: repeating-linear-gradient(135deg, #fff 0 10px, #eef1f6 10px 20px); }
+    .sk { display: flex; gap: 12px; }
+    .sk figure { flex: 1; min-width: 0; margin-top: 0; }
+    /* TODO 상자 : 내 내용을 쓰면 지움 */
+    .todo { background: #fff4cc; border: 1px dashed #b38f00; border-radius: 4px; padding: 0 6px; color: #5c4700; }
+    #todo-left { display: none; background: #fff4cc; border: 2px solid #b38f00; border-radius: 8px; padding: 6px 14px; margin-bottom: 14px; color: #5c4700; font-weight: 700; }
+    @media (max-width: 760px) {
+      body { padding: 14px 14px 30px; }
+      .grid { grid-template-columns: 1fr; }
+      .sk { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <p id="todo-left"></p>
+
+  <header>
+    <h1>기말 프로젝트 기획서</h1>
+   
+    <p><span> 웹 영화관</span> / https://<span>jabcho7</span>.github.io/web-final/plan/</p>
+  </header>
+
+  <div class="grid">
+    <section id="s1">
+      <h2>1. 이재석, jabcho7, 웹 영화관</h2>
+      <ul>
+        <li>이름 : <span"> 이재석</span></li>
+        <li>GitHub 아이디 : <span> jabcho7</span></li>
+        <li>사이트 이름 : <span> 웹 영화관</span></li>
+      </ul>
+    </section>
+
+    <section id="s2">
+      <h2>2. 누구를 위한 사이트와 영화 사이트 계획</h2>
+    
+      <p><b>한 줄</b> : <span>평소에 영화를 즐기는 사람들</span></p>
+      <ul>
+        <li>보드 : <span>상영 중 영화, 평점 배지, 검색, 정렬, 찜</span></li>
+        <li>박스오피스 : <span>어제 순위 10편과 포스터</span></li>
+        <li>상세 : <span>장르, 상영시간</span></li>
+      </ul>
+    </section>
+
+    <section id="s3" class="wide">
+
+      <h2>3. 플러스원 페이지 : <span>웹 영화관</span></h2>
+      <p><span>요즘 트렌드 영화 한눈에 모아보기</span></p>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th scope="col">API</th><th scope="col">제공기관</th><th scope="col">대표 요청 주소</th><th scope="col">키 이름</th><th scope="col">키 발급 상태</th></tr>
+          </thead>
+          <tbody>
+          <tr>
+            <td><span> tmdb </span></td>
+            <td><span>tmdb</span></td>
+            <td><code><span>https://api.themoviedb.org/3/movie/now_playing?api_key=a30f884a482951e73ffe92cbbac4a484&language=ko-KR&region=KR</span></code></td>
+            <td><code><span>API_KEY</span></code></td>
+            <td><span>받음</span></td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="s4">
+      <h2>4. 주소창 호출 결과</h2>
+      <figure>
+        <div class="shot">
+          <div class="bar"><span>https://api.themoviedb.org/3/movie/now_playing?api_key=KEY&language=ko-KR&region=KR</span></div>
+          <img src="call.png" alt="주소창 호출 결과">
+        </div>
+        <figcaption>call.png : <span>영화 제목, 개봉일, 평점 등 정보</span></figcaption>
+      </figure>
+    </section>
+
+    <section id="s5">
+      <h2>5. 화면 스케치</h2>
+      <div class="sk">
+        <figure>
+          <img src="sketch-board.jpg" alt="보드 화면 스케치">
+          <figcaption>보드 : <span>웹 영화관 보드</span></figcaption>
+        </figure>
+        <figure>
+          <img src="sketch-plusone.jpg" alt="플러스원 페이지 스케치">
+          <figcaption>플러스원 페이지 : <span>상영 영화관 조회</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="s6">
+      <h2>6. 퍼뜨릴 계획과 받고 싶은 페이지</h2>
+      <ul>
+        <li>누구에게 : <span>영화를 좋아하는 친구들</span></li>
+        <li>왜 쓸모 : <span >근처 상영 영화관 쉽게 확인하기</span></li>
+        <li>받고 싶은 페이지 : <span>실시간 지도 페이지</span></li>
+      </ul>
+    </section>
+
+    <section id="s7">
+      <h2>7. 13~15주차 일정과 위험, 대안</h2>
+      <ul>
+        <li>일정 : <span> 13주차 - 아이디어 세부화 및 개발 기초 마련 / 14주차 - 본격 개발 진행 / 15주차 개발 마무리 및 오류 검토 후 배포</span></li>
+        <li><span> 지식 부족으로 구현에 어려움이 생길 때: 관련 자료 조사 및 교수님께 문의</span></li>
+        <li><span>지도 라이브러리 api 승인 지연으로 자신의 위치 정보 사용 불가 시: 검색 식으로 근처 매장 탐색</span></li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // 남은 TODO 상자 수를 화면 맨 위에 알려 줌(다 지우면 띠가 사라짐). 이 script는 지우지 않아도 됩니다
+    const left = document.querySelectorAll(".todo").length;
+    if (left > 0) {
+      const box = document.querySelector("#todo-left");
+      box.textContent = "남은 TODO " + left + "곳 : 노란 점선 상자를 내 내용으로 바꾸세요";
+      box.style.display = "block";
+    }
+  </script>
+</body>
+</html>
