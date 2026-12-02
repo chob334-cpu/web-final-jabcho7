@@ -1,6 +1,6 @@
 
 
-const map = L.map("map").setView([37.5665, 126.978], 11);
+const map = L.map("map").setView([37.5665, 126.978], 11); //초기좌표 서울시청근처
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: "© OpenStreetMap contributors"
 }).addTo(map);
@@ -11,12 +11,13 @@ async function findNearby(lat, lon) {
   const result = document.getElementById("result");
   const key = getKey("GEOAPIFY_KEY");
   if (key === "") {
-    setState(result, "error", "이 폴더의 keys.js에 GEOAPIFY_KEY가 없습니다");
+    setState(result, "ERROR", "GEOAPIFY_KEY 없음");
     return;
   }
-  setState(result, "loading", "주변 영화관을 찾는 중입니다.");
+  setState(result, "loading", "근처 영화관 검색중...");
   try {
 
+    // 요청주소니까 건드리기x
     const url = "https://api.geoapify.com/v2/places?categories=entertainment.cinema" +
       "&filter=circle:" + lon + "," + lat + ",5000" +
       "&bias=proximity:" + lon + "," + lat +
@@ -29,7 +30,7 @@ async function findNearby(lat, lon) {
 
     if (data.features.length === 0) {
       result.innerHTML = "";
-      setState(result, "empty", "5km 안에 영화관이 없습니다.");
+      setState(result, "empty", "근처에 영화관이 없습니다.");
       return;
     }
 
@@ -74,7 +75,7 @@ async function searchPlace(text) {
     const data = await fetchJSON(url);
     if (data.features.length === 0) {
       result.innerHTML = "";
-      setState(result, "empty", "그 지역을 찾지 못했습니다.");
+      setState(result, "empty", "지역을 찾지 못했습니다.");
       return;
     }
     const point = data.features[0].geometry.coordinates;
@@ -87,13 +88,13 @@ async function searchPlace(text) {
 
 document.getElementById("locBtn").addEventListener("click", () => {
   const result = document.getElementById("result");
-  setState(result, "loading", "내 위치를 확인하는 중입니다.");
+  setState(result, "loading", "내 위치 확인 중...");
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       findNearby(pos.coords.latitude, pos.coords.longitude);
     },
     (err) => {
-      setState(result, "error", "내 위치를 가져오지 못했습니다(" + err.message + ")");
+      setState(result, "error", "내 위치를 확인할 수 없습니다(" + err.message + ")");
     }
   );
 });
