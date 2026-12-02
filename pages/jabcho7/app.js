@@ -29,7 +29,6 @@ async function findNearby(lat, lon) {
 
     if (data.features.length === 0) {
       result.innerHTML = "";
-      window.scrollBy(0, 150);
       result.scrollIntoView({ behavior: "smooth", block: "nearest" });
       setState(result, "empty", "근처에 영화관이 없습니다.");
       return;
