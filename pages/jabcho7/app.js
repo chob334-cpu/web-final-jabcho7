@@ -17,7 +17,6 @@ async function findNearby(lat, lon) {
   setState(result, "loading", "근처 영화관 검색중...");
   try {
 
-    // 요청주소니까 건드리기x
     const url = "https://api.geoapify.com/v2/places?categories=entertainment.cinema" +
       "&filter=circle:" + lon + "," + lat + ",5000" +
       "&bias=proximity:" + lon + "," + lat +

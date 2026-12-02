@@ -132,11 +132,3 @@ document.getElementById("clearLiked").addEventListener("click", () => {
   saveLiked(liked);
   refresh();
 });
-
-/* 과제 #3 코드를 재사용할 때, 바꿔야 하는 4 곳(STARTER.md 7절과 같음)
-   1. 데이터: movies 대신 data.results.map(toMovie)로 만든 배열
-   2. 찜 키: "liked" 대신 loadLiked, saveLiked(키 final-liked, web-hw3의 찜과 섞이지 않게)
-   3. 찜 기준: 제목 대신 id(data-title ⇒ data-id). 속성값은 문자열이라 Number()로 바꿔 m.id와 비교합니다.
-   4. 상세: <dialog> 대신 detail.html?id=영화번호로 이동(카드 안의 링크나 location.href).
-      openDetail의 그리기 코드는 detail.js로 가져와 movie/{id} 응답으로 채웁니다.
-   #3 renderCards의 평점 배지를 그대로 쓰면 평점 0이 "0"으로 보이니 위 카드처럼 "평점 없음"으로 바꿉니다. */

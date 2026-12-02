@@ -13,3 +13,8 @@
 ## 출처
 - 영화관 위치와 주소 검색: Geoapify(geoapify.com), OpenStreetMap 데이터 기반
 - 지도: OpenStreetMap contributors(ODbL), 지도 라이브러리 Leaflet(leafletjs.com)
+
+## 생성형 AI 사용 내역 (없으면 "없음")
+- 날짜, 질문 요지, 답변 요약, 채택 여부, 관련 파일 :
+2026-11-26 지도와 검색기능을 이용하려면 사용할수있는 무료 api 어떤게 있는가 
+-> 오픈소스 지도와 geoapify 사용 추천
