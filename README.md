@@ -18,7 +18,7 @@
 ## 사용 API
 | API | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 쓰는 페이지 |
 |---|---|---|---|---|
-| TMDB | | | TMDB_KEY | 보드, 상세, 박스오피스(포스터) |
+| TMDB | TMDB | | TMDB_KEY | 보드, 상세, 박스오피스(포스터) |
 | KOBIS | 영화진흥위원회 | | KOBIS_KEY | 박스오피스 |
 | Geoapify  | Geoapify | https://api.geoapify.com/v2/places?categories=entertainment.cinema | Geoapify_KEY| 근처 영화관 조회 |
 
