@@ -1,16 +1,12 @@
-/* 페이지: 내 주변 영화관(pages/nearthearter/index.html)   만든 사람: 이름(GitHub 아이디)
-   맡은 기능: 플러스원 페이지(쓰는 API: Geoapify Places, Geocoding / 키 이름: GEOAPIFY_KEY)
-   수업 밖 문법: geolocation, Leaflet 지도 라이브러리(그 줄 위에 // 출처: 주석)
-   생성형 AI 사용 기록: 있음 / 내 사이트 README.md의 생성형 AI 사용 내역에 */
 
-// 출처: Leaflet 문서(leafletjs.com) L.map, L.tileLayer, L.layerGroup
+
 const map = L.map("map").setView([37.5665, 126.978], 11);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   attribution: "© OpenStreetMap contributors"
 }).addTo(map);
 const markers = L.layerGroup().addTo(map);
 
-// findNearby : 위도, 경도 ⇒ 가까운 영화관을 불러와 지도와 목록에 넣기
+
 async function findNearby(lat, lon) {
   const result = document.getElementById("result");
   const key = getKey("GEOAPIFY_KEY");
@@ -20,23 +16,23 @@ async function findNearby(lat, lon) {
   }
   setState(result, "loading", "주변 영화관을 찾는 중입니다.");
   try {
-    // 1. 주소 조립: 반경 5000m 안의 영화관 10곳(경도, 위도 순서)
+
     const url = "https://api.geoapify.com/v2/places?categories=entertainment.cinema" +
       "&filter=circle:" + lon + "," + lat + ",5000" +
       "&bias=proximity:" + lon + "," + lat +
       "&limit=10&lang=ko&apiKey=" + key;
-    // 2. 불러오기
+
     const data = await fetchJSON(url);
     markers.clearLayers();
     map.setView([lat, lon], 14);
     L.circleMarker([lat, lon]).addTo(markers);
-    // 3. 응답 경로: data.features(영화관 목록), 각 항목의 properties와 geometry
+
     if (data.features.length === 0) {
       result.innerHTML = "";
       setState(result, "empty", "5km 안에 영화관이 없습니다.");
       return;
     }
-    // 4. 화면에 넣기
+
     setState(result, "done", "");
     let html = "<ul>";
     for (const f of data.features) {
@@ -59,7 +55,6 @@ async function findNearby(lat, lon) {
   }
 }
 
-// searchPlace : 지역 이름 ⇒ 좌표를 찾은 뒤 그 주변 영화관 찾기
 async function searchPlace(text) {
   const result = document.getElementById("result");
   const key = getKey("GEOAPIFY_KEY");
@@ -93,7 +88,6 @@ async function searchPlace(text) {
 document.getElementById("locBtn").addEventListener("click", () => {
   const result = document.getElementById("result");
   setState(result, "loading", "내 위치를 확인하는 중입니다.");
-  // 출처: MDN Geolocation.getCurrentPosition()
   navigator.geolocation.getCurrentPosition(
     (pos) => {
       findNearby(pos.coords.latitude, pos.coords.longitude);
