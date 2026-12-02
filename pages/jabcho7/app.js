@@ -18,17 +18,19 @@ async function findNearby(lat, lon) {
   try {
 
     const url = "https://api.geoapify.com/v2/places?categories=entertainment.cinema" +
-      "&filter=circle:" + lon + "," + lat + ",5000" +
+      "&filter=circle:" + lon + "," + lat + ",3000" +
       "&bias=proximity:" + lon + "," + lat +
       "&limit=10&lang=ko&apiKey=" + key;
 
     const data = await fetchJSON(url);
     markers.clearLayers();
-    map.setView([lat, lon], 14);
+    map.setView([lat, lon], 13);
     L.circleMarker([lat, lon]).addTo(markers);
 
     if (data.features.length === 0) {
       result.innerHTML = "";
+      window.scrollBy(0, 150);
+      result.scrollIntoView({ behavior: "smooth", block: "nearest" });
       setState(result, "empty", "근처에 영화관이 없습니다.");
       return;
     }
