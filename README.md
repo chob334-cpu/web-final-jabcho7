@@ -10,10 +10,10 @@
 ## 페이지
 | 페이지 | 파일 | 보여 주는 것 |
 |---|---|---|
-| 보드 | index.html, board.js, board.css | |
-| 박스오피스 | boxoffice.html, boxoffice.js, boxoffice.css | |
-| 상세 | detail.html, detail.js, detail.css | |
-| 플러스원 | pages/jabcho7/ | |
+| 보드 | index.html, board.js, board.css | 영화 목록 |
+| 박스오피스 | boxoffice.html, boxoffice.js, boxoffice.css | 어제 기준 영화 순위 |
+| 상세 | detail.html, detail.js, detail.css | 해당 영화 관련 정보 |
+| 플러스원 | pages/jabcho7/ | 근처 영화관 위치 확인 |
 
 ## 사용 API
 | API | 제공기관 | 대표 요청 주소(키 자리는 KEY) | 키 이름 | 쓰는 페이지 |
@@ -39,7 +39,7 @@
 
 | 받아 간 사람 아이디 | PR 링크 |
 |---|---|
-| | |
+| nazign | web-final-nazign |
 
 받은 PR(인바운드: 내 사이트 메뉴에 단 동료 페이지)
 
